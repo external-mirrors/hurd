@@ -52,6 +52,13 @@ pipe_create (struct pipe_class *class, struct pipe **pipe)
   if (new == NULL)
     return ENOMEM;
 
+  error_t err = pq_create (&new->queue);
+  if (err)
+    {
+      free (new);
+      return err;
+    }
+
   new->readers = 0;
   new->writers = 0;
   new->flags = 0;
@@ -68,8 +75,6 @@ pipe_create (struct pipe_class *class, struct pipe **pipe)
   pthread_cond_init (&new->pending_write_selects, NULL);
   new->pending_selects = NULL;
   pthread_mutex_init (&new->lock, NULL);
-
-  pq_create (&new->queue);
 
   if (! pipe_is_connless (new))
     new->flags |= PIPE_BROKEN;
