@@ -192,7 +192,7 @@ mkdev() {
 	st $I root 660 c /hurd/rumpusbdisk
 	st usbdisk root 660 c /hurd/symlink rumpusbdisk
 	;;
-      [hrscwu]d*|ucd*)
+      [hrscwul]d*|ucd*)
 	local sliceno=
         local n="${I#*d}"
 	local major="${n%%[!0-9]*}"
@@ -231,7 +231,7 @@ mkdev() {
 	dev=$I
 
 	case "$I" in
-	wd*|cd*)
+	wd*|cd*|ld*)
 	  USE_PARTSTORE=1
 	  MASTER=@/dev/disk:
 	  ;;
